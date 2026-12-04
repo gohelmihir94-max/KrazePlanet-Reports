@@ -11,19 +11,20 @@ By supplying `file:///etc/passwd` as the webhook URL, the server processes the l
 
 ## Steps to Reproduce
 
-1. Open the application and navigate to **Webhooks**.
+**Lab Address:** https://viewer.pwnedbox.site/
+
+1. Open https://viewer.pwnedbox.site/ and navigate to the Webhooks section.
 2. Enter a Burp Collaborator URL in the Webhook Endpoint URL field.
 3. Select an event type and click **Send Test Event**.
-4. Observe the incoming DNS and HTTP interactions in Burp Collaborator, confirming server-side interaction.
-5. Capture the test event request using Burp Suite and send it to Repeater.
+4. Verify the incoming DNS and HTTP interactions in Burp Collaborator.
+5. Capture the request in Burp Suite and send it to Repeater.
 6. Modify the `webhook_url` parameter:
 
    ```text
    webhook_url=file:///etc/passwd
    ```
 
-7. Send the modified request.
-8. Observe that the response contains the contents of the server's `/etc/passwd` file.
+7. Send the request and observe the response containing the server's `/etc/passwd` contents.
 
 ## POC (Proof of Concept)
 
