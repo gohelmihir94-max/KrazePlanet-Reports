@@ -4,7 +4,7 @@ Port-Based Timing Attack - Internal Port Discovery
 ## Description
 **Affected URL:** https://scanner.pwnedbox.site/
 
-The health-check functionality accepts user-controlled URLs and performs backend connection checks. Response-time differences may allow attackers to identify internal network ports and gather information about internal services.
+The health-check functionality accepts a user-controlled URL and performs backend connection checks. By changing the destination port and comparing response times, an attacker may be able to infer information about services running on internal network ports. This can expose details about the application's internal network infrastructure.
 
 ## Steps to Reproduce
 1. Open https://scanner.pwnedbox.site/.
