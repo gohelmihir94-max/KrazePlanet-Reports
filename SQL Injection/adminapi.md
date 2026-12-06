@@ -12,19 +12,11 @@ By injecting SQL expressions containing conditional `SLEEP()` functions, an atta
 
 ## Steps to Reproduce
 
-1. Log in to the Acronis Admin Panel and navigate to the Pages section.
-
-2. Enter a single quote (`'`) in the search field and submit the request with Burp Suite Proxy interception enabled.
-
-3. Capture the GET request to `/index.php?api/admin/pages` and identify the `search` parameter.
-
-4. Send the request to Burp Suite Intruder and configure the `search` parameter as the payload position.
-
-5. Inject the following time-based SQL payload:
-
-   `'+(select*from(select(if(1=1,sleep(10),false))a)a)+'`
-
-6. Execute the Intruder attack and compare response times against a normal request.
+1. Open https://adminapi.pwnedbox.site/ and access the Acronis Admin Panel.
+2. Navigate to the Pages section.
+3. Intercept the search request using Burp Suite.
+4. Send the request to Intruder and test the search parameter with time-based SQL injection payloads.
+5. Compare normal and injected responses. The SLEEP(10) payload causes an approximately 10-second delay.
 
 ## POC (Proof of Concept)
 
