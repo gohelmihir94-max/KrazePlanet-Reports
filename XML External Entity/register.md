@@ -35,3 +35,4 @@ SecureVault accepts XML for vault items. Its parser processes a user-controlled 
 - Disable DTD processing and external entity resolution.
 - Reject DOCTYPE declarations and configure the XML parser securely.
 - Apply least-privilege filesystem permissions.
+- use Proper sanitization
